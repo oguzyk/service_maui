@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Case.AnswerPage"
+             Title="Answer">
+
+    <ScrollView>
+        <Grid ColumnDefinitions="150,*" RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,*"
+              RowSpacing="10" ColumnSpacing="20" Padding="20">
+
+            <!-- Column 0 - Controls -->
+            <Button x:Name="btnStartEmpty" 
+                    Text="Bildirimleri İzle" 
+                    Grid.Row="0" Grid.Column="0"
+                    Clicked="btnStartEmpty_Click"/>
+
+            <Button x:Name="btnStopEmpty" 
+                    Text="Bildirimleri Durdur" 
+                    Grid.Row="1" Grid.Column="0"
+                    Clicked="btnStopEmpty_Click"/>
+
+            <Label x:Name="lblNotification1" 
+                   Text="Bildirim" 
+                   Grid.Row="2" Grid.Column="0"/>
+
+            <Label x:Name="lbVlalue" 
+                   Text="Değer" 
+                   Grid.Row="3" Grid.Column="0"/>
+
+            <Entry x:Name="txValue" 
+                   Grid.Row="4" Grid.Column="0"/>
+
+            <Button x:Name="btnStartWithTitle" 
+                    Text="Bildirimleri İzle" 
+                    Grid.Row="5" Grid.Column="0"
+                    Clicked="btnStartWithTitle_Click"/>
+
+            <Button x:Name="btnStopWithTitle" 
+                    Text="Bildirimleri Durdur" 
+                    Grid.Row="6" Grid.Column="0"
+                    Clicked="btnStopWithTitle_Click"/>
+
+            <Label x:Name="lblNotification2" 
+                   Text="Bildirim" 
+                   Grid.Row="7" Grid.Column="0"/>
+
+            <Label x:Name="lblNumberInput" 
+                   Text="Silinecek Index (0-9)" 
+                   Grid.Row="8" Grid.Column="0"/>
+
+            <Entry x:Name="txtNumberInput" 
+                   Keyboard="Numeric"
+                   Grid.Row="9" Grid.Column="0"/>
+
+            <Button x:Name="btnCut" 
+                    Text="Kes" 
+                    Grid.Row="10" Grid.Column="0"
+                    Clicked="btnCut_Click"/>
+
+            <!-- Column 1 - List -->
+            <Label x:Name="label2" 
+                   Text="Son 10 Değer" 
+                   Grid.Row="0" Grid.Column="1"/>
+
+            <ListView x:Name="listBox1" 
+                      Grid.Row="1" Grid.Column="1" 
+                      Grid.RowSpan="13"
+                      VerticalOptions="FillAndExpand">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Label Text="{Binding .}" />
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Grid>
+    </ScrollView>
+</ContentPage>
